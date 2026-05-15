@@ -455,15 +455,19 @@ export default function App() {
   const maxScore = topThree[0]?.[1] || 1;
 
   async function saveLead() {
-    const topStat = STATS.reduce((a, b) => stats[a] > stats[b] ? a : b)
-    await supabase.from('leads').insert({
-      name, email, phone, campus,
-      career_match: career.name,
-      top_stat: topStat,
-      xp,
-      stats
-    })
-  }
+  const topStat = STATS.reduce((a, b) => stats[a] > stats[b] ? a : b)
+  console.log("Saving lead...", { name, email, phone, campus, career_match: career.name, top_stat: topStat, xp, stats })
+  
+  const { data, error } = await supabase.from('leads').insert({
+    name, email, phone, campus,
+    career_match: career.name,
+    top_stat: topStat,
+    xp,
+    stats
+  })
+  
+  console.log("Supabase response:", { data, error })
+}
 
   return (
     <div className="zq-root">
