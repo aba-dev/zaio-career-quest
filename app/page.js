@@ -649,7 +649,10 @@ export default function App() {
               </div>
             </div>
 
-            <button className="zq-cta" style={{ marginTop: 14 }} onClick={() => window.open("https://www.zaio.io", "_blank")}>
+            <button className="zq-cta" style={{ marginTop: 14 }} onClick={async () => {
+              await saveLead();
+              window.open("https://www.zaio.io", "_blank");
+            }}>
               Apply for this path →
             </button>
             <button className="zq-cta" style={{ background: "rgba(255,255,255,0.08)", color: "#fff", border: "1px solid rgba(255,255,255,0.18)", boxShadow: "none", marginTop: 8 }} onClick={() => window.open("https://applications.zaio.io/book-consultation", "_blank")}>
